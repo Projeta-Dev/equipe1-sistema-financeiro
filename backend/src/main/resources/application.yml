@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: fintrack
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/fintrack}
+    username: ${DB_USER:fintrack}
+    password: ${DB_PASSWORD:fintrack}
+  jpa:
+    # O Flyway cria as tabelas. O Hibernate só confere se as entidades batem com elas.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    # Aceita migrações que chegam fora de ordem pelo Git (ex.: V7 mergeada antes da V5).
+    out-of-order: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+fintrack:
+  jwt:
+    # Usado no FT-102. Valor só para desenvolvimento: em produção, defina a variável JWT_SECRET.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    expiration-minutes: 60
+  cors:
+    allowed-origin: ${FRONTEND_URL:http://localhost:5173}
+  jobs:
+    # Rotina diária de recorrências (FT-501) e lembretes (FT-503): todo dia às 6h.
+    daily-cron: "0 0 6 * * *"
+    zone: America/Sao_Paulo
