@@ -1,9 +1,14 @@
+CREATE TYPE "user_role" AS ENUM (
+  'ADULT',
+  'CHILD'
+);
+
 CREATE TABLE "users" (
   "user_id" serial NOT NULL,
   "name" varchar NOT NULL,
   "email" varchar NOT NULL,
   "password_hash" varchar NOT NULL,
-  "role" varchar NOT NULL,
+  "role" user_role NOT NULL DEFAULT 'ADULT',
   "parent_id" serial NOT NULL,
   PRIMARY KEY ("user_id", "parent_id")
 );
