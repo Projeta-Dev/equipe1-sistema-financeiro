@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./Login.module.css";
-import { validarLogin } from "./validacaoLogin.js";
+import { validarLogin } from "./Login.js";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
