@@ -1,18 +1,81 @@
 package com.fintrack.shared.exception;
 
-/*
- * FT-105 | Transforma exceções em respostas HTTP com corpo ApiError.
- *
- * O que fazer:
- * 1. Coloque @RestControllerAdvice na classe.
- * 2. Crie um método @ExceptionHandler(Xxx.class) por exceção, devolvendo ResponseEntity<ApiError>:
- *    ResourceNotFound -> 404, InvalidCredentials -> 401, Conflict -> 409, BusinessRule -> 422.
- * 3. MethodArgumentNotValidException (falha do @Valid) -> 400, com um item em details por campo:
- *    ex.getBindingResult().getFieldErrors() -> "campo: mensagem".
- * 4. Exception (qualquer outra) -> 500 com mensagem genérica. Nunca devolva ex.getMessage() nesse caso.
- *
- * Dica: crie um método privado build(status, message, request, details) para não repetir a montagem do
- *       ApiError. O path vem de HttpServletRequest.getRequestURI().
- */
+import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.Instant;
+import java.util.List;
+
+@RestControllerAdvice
 public class GlobalExceptionHandler {
+
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiError> handleNotFound(ResourceNotFoundException ex, HttpServletRequest request){
+
+        return build(HttpStatus.NOT_FOUND, ex.getMessage(), request, List.of());
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ApiError> handleInvalidCredentials(InvalidCredentialsException ex, HttpServletRequest request){
+
+        return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), request, List.of());
+
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ApiError> handleConflict(ConflictException ex, HttpServletRequest request){
+
+        return build(HttpStatus.CONFLICT, ex.getMessage(), request, List.of());
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    public ResponseEntity<ApiError> handleBusinessRule(BusinessRuleException ex, HttpServletRequest request){
+
+        return build(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage(), request, List.of());
+
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request){
+
+        List<String> details = ex.getBindingResult().getFieldErrors().stream()
+                .map(error -> error.getField() + ": " + error.getDefaultMessage())
+                .toList();
+
+        return build(HttpStatus.BAD_REQUEST, "Dados inválidos", request, details);
+
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiError> handleGeneric(Exception ex, HttpServletRequest request){
+
+        log.error("Erro inesperado em {}", request.getRequestURI(), ex);
+        return build(HttpStatus.INTERNAL_SERVER_ERROR, "Erro interno no servidor", request,
+                List.of());
+    }
+
+    private ResponseEntity<ApiError> build(
+            HttpStatus status,
+            String message,
+            HttpServletRequest request,
+            List<String> details) {
+        ApiError body = new ApiError(
+                Instant.now(),
+                status.value(),
+                status.getReasonPhrase(),
+                message,
+                request.getRequestURI(),
+                details
+        );
+        return ResponseEntity.status(status).body(body);
+    }
 }
