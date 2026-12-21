@@ -1,0 +1,15 @@
+.link {
+  color: var(--color-primary);
+  font-size: 1rem;
+  text-decoration: underline;
+}
+
+.link:hover {
+  color: var(--color-primary-hover);
+}
+
+.link:focus-visible {
+  outline: none;
+  border-radius: var(--radius);
+  box-shadow: var(--focus-ring);
+}

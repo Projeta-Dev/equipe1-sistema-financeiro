@@ -1,17 +1,26 @@
+/* Valores do Bootstrap 5, adotados como padrão do FinTrack */
 :root {
-  --color-bg: #f7f8fa;
+  --color-bg: #f8f9fa;
   --color-surface: #ffffff;
-  --color-text: #1c2430;
-  --color-primary: #1f6f54;
+  --color-text: #212529;
+  --color-muted: #6c757d;
+  --color-border: #dee2e6;
+  --color-primary: #0d6efd;
+  --color-primary-hover: #0b5ed7;
   --color-primary-text: #ffffff;
-  --color-success: #1f7a43;
-  --color-danger: #b3261e;
+  --color-secondary: #6c757d;
+  --color-secondary-hover: #5c636a;
+  --color-success: #198754;
+  --color-danger: #dc3545;
+  --color-focus-border: #86b7fe;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 2rem;
 
-  --radius: 8px;
-  --font: system-ui, sans-serif;
+  --radius: 6px;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.075);
+  --focus-ring: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
