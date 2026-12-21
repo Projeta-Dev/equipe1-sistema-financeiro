@@ -1,5 +1,5 @@
 import { useState } from "react";
-import styles from "./Login.module.css";
+import { AuthLayout, Button, Card, Link, TextField } from "../../components/index.js";
 import { validarLogin } from "./Login.js";
 
 export default function LoginPage() {
@@ -17,35 +17,35 @@ export default function LoginPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <h1 className={styles.title}>FinTrack</h1>
-      <p className={styles.subtitle}>Controle suas finanças</p>
-      <form className={styles.card} onSubmit={handleSubmit} noValidate>
-        <label className={styles.label} htmlFor="email">E-mail</label>
-        <input
-          className={styles.input}
+    <AuthLayout title="FinTrack" subtitle="Controle suas finanças">
+      <Card as="form" onSubmit={handleSubmit} noValidate>
+        <TextField
           id="email"
+          label="E-mail"
           type="email"
+          autoComplete="email"
           placeholder="seu@email.com"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
+          error={erros.email}
         />
-        {erros.email && <p className={styles.error}>{erros.email}</p>}
-        <label className={styles.label} htmlFor="password">Senha</label>
-        <input
-          className={styles.input}
+        <TextField
           id="password"
+          label="Senha"
           type="password"
+          autoComplete="current-password"
           placeholder="Sua senha"
           value={senha}
           onChange={(event) => setSenha(event.target.value)}
+          error={erros.senha}
         />
-        {erros.senha && <p className={styles.error}>{erros.senha}</p>}
-        <button className={styles.button} type="submit">Entrar</button>
-        <p className={styles.footer}>
-          Ainda não tem conta? <a href="/cadastro">Criar conta</a>
+        <Button type="submit" fullWidth>
+          Entrar
+        </Button>
+        <p>
+          Ainda não tem conta? <Link to="/cadastro">Criar conta</Link>
         </p>
-      </form>
-    </main>
+      </Card>
+    </AuthLayout>
   );
 }

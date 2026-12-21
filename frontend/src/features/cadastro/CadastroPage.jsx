@@ -1,5 +1,5 @@
 import { useState } from "react";
-import styles from "./Cadastro.module.css";
+import { AuthLayout, Button, Card, Link, TextField } from "../../components/index.js";
 import { validarCadastro } from "./Cadastro.js";
 
 export default function CadastroPage() {
@@ -19,55 +19,55 @@ export default function CadastroPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <h1 className={styles.title}>FinTrack</h1>
-      <p className={styles.subtitle}>Crie sua conta</p>
-      <form className={styles.card} onSubmit={handleSubmit} noValidate>
-        <label className={styles.label} htmlFor="name">Nome</label>
-        <input
-          className={styles.input}
+    <AuthLayout title="FinTrack" subtitle="Crie sua conta">
+      <Card as="form" onSubmit={handleSubmit} noValidate>
+        <TextField
           id="name"
+          label="Nome"
           type="text"
+          autoComplete="name"
           placeholder="Seu nome"
           value={nome}
           onChange={(event) => setNome(event.target.value)}
+          error={erros.nome}
         />
-        {erros.nome && <p className={styles.error}>{erros.nome}</p>}
-        <label className={styles.label} htmlFor="email">E-mail</label>
-        <input
-          className={styles.input}
+        <TextField
           id="email"
+          label="E-mail"
           type="email"
+          autoComplete="email"
           placeholder="seu@email.com"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
+          error={erros.email}
         />
-        {erros.email && <p className={styles.error}>{erros.email}</p>}
-        <label className={styles.label} htmlFor="password">Senha</label>
-        <input
-          className={styles.input}
+        <TextField
           id="password"
+          label="Senha"
           type="password"
+          autoComplete="new-password"
           placeholder="Sua senha"
           value={senha}
           onChange={(event) => setSenha(event.target.value)}
+          error={erros.senha}
         />
-        {erros.senha && <p className={styles.error}>{erros.senha}</p>}
-        <label className={styles.label} htmlFor="confirmPassword">Confirmar senha</label>
-        <input
-          className={styles.input}
+        <TextField
           id="confirmPassword"
+          label="Confirmar senha"
           type="password"
+          autoComplete="new-password"
           placeholder="Repita sua senha"
           value={confirmarSenha}
           onChange={(event) => setConfirmarSenha(event.target.value)}
+          error={erros.confirmarSenha}
         />
-        {erros.confirmarSenha && <p className={styles.error}>{erros.confirmarSenha}</p>}
-        <button className={styles.button} type="submit">Criar conta</button>
-        <p className={styles.footer}>
-          Já tem conta? <a href="/login">Entrar</a>
+        <Button type="submit" fullWidth>
+          Criar conta
+        </Button>
+        <p>
+          Já tem conta? <Link to="/login">Entrar</Link>
         </p>
-      </form>
-    </main>
+      </Card>
+    </AuthLayout>
   );
 }
