@@ -1,12 +1,16 @@
 package com.fintrack.account;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
 /*
  * FT-104 | Consultas da tabela accounts.
- *
- * O que fazer:
- * 1. Interface que estende JpaRepository<Account, Long>. O Spring escreve o SQL a partir do nome do método.
- * 2. List<Account> findAllByUserIdOrderByNameAsc(Long userId) e Optional<Account> findByIdAndUserId(Long id,
- *    Long userId).
  */
-public interface AccountRepository {
+public interface AccountRepository extends JpaRepository<Account, Long> {
+
+    List<Account> findAllByUserIdOrderByNameAsc(Long userId);
+
+    Optional<Account> findByIdAndUserId(Long id, Long userId);
 }
