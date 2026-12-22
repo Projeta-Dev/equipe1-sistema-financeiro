@@ -3,10 +3,7 @@ package com.fintrack.account;
 import com.fintrack.shared.entity.BaseEntity;
 import com.fintrack.user.User;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 
@@ -18,29 +15,30 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "accounts")
 @Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Account extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+    @Setter
     @Column(nullable = false, length = 100)
     private String name;
 
+    @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private AccountType type;
 
+    @Setter
     @Column(nullable = false, precision = 14, scale = 2)
     private BigDecimal initialBalance;
 
-
-
+    public Account(User user, String name, AccountType type, BigDecimal initialBalance) {
+        this.user = user;
+        this.name = name;
+        this.type = type;
+        this.initialBalance = initialBalance;
+    }
 }
