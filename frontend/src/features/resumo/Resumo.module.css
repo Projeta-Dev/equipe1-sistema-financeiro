@@ -1,0 +1,42 @@
+.pagina {
+  min-height: 100vh;
+  padding: 24px;
+  background: #f8f9fa;
+}
+
+.titulo {
+  font-size: 28px;
+  font-weight: 500;
+  color: #212529;
+}
+
+.subtitulo {
+  margin-bottom: 24px;
+  color: #6c757d;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.valor {
+  font-size: 28px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.receitas {
+  color: #198754;
+}
+
+.despesas {
+  color: #dc3545;
+}
+
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
