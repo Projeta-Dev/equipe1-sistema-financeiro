@@ -1,13 +1,26 @@
 package com.fintrack.user;
 
-/*
- * FT-101 | Dados do usuário logado.
- *
- * O que fazer:
- * 1. Coloque @Service e @Transactional(readOnly = true) na classe, e @Transactional nos métodos que gravam.
- *    Receba os repositories pelo construtor.
- * 2. UserResponse getProfile(Long userId): userRepository.findById(userId); vazio = ResourceNotFoundException;
- *    devolva UserResponse.from(user).
- */
+
+import com.fintrack.shared.exception.ResourceNotFoundException;
+import com.fintrack.user.dto.UserResponse;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional(readOnly  = true)
 public class UserService {
+
+    private UserRepository userRepository;
+
+    public UserService(UserRepository userRepository){
+        this.userRepository = userRepository;
+    }
+
+    public UserResponse getProfile(Long userID){
+        User user = userRepository.findById(userID)
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario", userID));
+        return UserResponse.from(user);
+
+    }
+
 }

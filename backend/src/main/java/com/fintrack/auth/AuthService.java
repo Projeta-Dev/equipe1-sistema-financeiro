@@ -1,18 +1,41 @@
 package com.fintrack.auth;
 
-/*
- * FT-101 e FT-102 | Cadastro e login.
- *
- * O que fazer:
- * 1. Coloque @Service e @Transactional(readOnly = true) na classe, e @Transactional nos métodos que gravam.
- *    Receba os repositories pelo construtor. Dependências: UserRepository, PasswordEncoder e, no FT-102,
- *    JwtService.
- * 2. FT-101 register(RegisterRequest): normalize o e-mail (trim e toLowerCase); se existsByEmail, lance
- *    ConflictException; gere o hash com passwordEncoder.encode; salve o User e devolva UserResponse.
- * 3. FT-102 login(LoginRequest): findByEmail; confira com passwordEncoder.matches(senha, hash); se o usuário
- *    não existir ou a senha estiver errada, lance InvalidCredentialsException nos dois casos.
- * 4. FT-102: devolva new TokenResponse(jwtService.generateToken(user), "Bearer",
- *    jwtService.getExpirationSeconds()).
- */
+
+import com.fintrack.auth.dto.RegisterRequest;
+import com.fintrack.shared.exception.ConflictException;
+import com.fintrack.user.Role;
+import com.fintrack.user.User;
+import com.fintrack.user.UserRepository;
+import com.fintrack.user.dto.UserResponse;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional(readOnly = true)
 public class AuthService {
+
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder){
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Transactional
+    public UserResponse register (RegisterRequest request){
+
+        String email = request.email().trim().toLowerCase();
+        if(userRepository.existsByEmail(email)){
+            throw new ConflictException("E-mail já cadastrado");
+        }
+
+        String hash = passwordEncoder.encode(request.password());
+        User user = new User(request.name().trim(), email, hash, Role.ADULT);
+        User saved = userRepository.save(user);
+        return UserResponse.from(saved);
+    }
+
 }

@@ -1,18 +1,58 @@
 package com.fintrack.user;
 
-/*
- * FT-101 | Entidade da tabela users.
- *
- * O que fazer:
- * 1. Coloque @Entity e @Table(name = "users") e faça extends BaseEntity (que já traz id e createdAt).
- * 2. name: String, @Column(nullable = false, length = 100).
- * 3. email: String, @Column(nullable = false, unique = true, length = 150).
- * 4. passwordHash: String, @Column(nullable = false, length = 100). Guarda o hash BCrypt, nunca a senha pura.
- * 5. role: Role, com @Enumerated(EnumType.STRING) e @Column(nullable = false, length = 20).
- * 6. FT-602 acrescenta parent: User, com @ManyToOne(fetch = FetchType.LAZY) e @JoinColumn(name = "parent_id").
- *    É o responsável do perfil infantil.
- * 7. Crie um construtor vazio protected (exigido pelo JPA), um construtor público com os campos obrigatórios,
- *    getters e os setters que o service vai usar.
- */
-public class User {
+
+import com.fintrack.shared.entity.BaseEntity;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "users")
+public class User extends BaseEntity {
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(nullable = false, unique = true, length = 150)
+    private String email;
+
+    @Column(name = "password_hash", nullable = false, length = 100)
+    private String passwordHash;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Role role;
+
+
+    protected User(){
+    }
+
+    public User(String name, String email, String passwordHash, Role role){
+        this.name = name;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.role = role;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public String getEmail(){
+        return email;
+    }
+
+    public  String getPasswordHash(){
+        return passwordHash;
+    }
+
+    public Role getRole(){
+        return role;
+    }
+
+    public void setName(String name){
+        this.name = name;
+    }
+
+    public void setPasswordHash(String passwordHash){
+        this.passwordHash = passwordHash;
+    }
 }
