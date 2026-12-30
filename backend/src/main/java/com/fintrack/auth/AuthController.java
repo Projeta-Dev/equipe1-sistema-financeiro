@@ -1,15 +1,26 @@
 package com.fintrack.auth;
 
-/*
- * FT-101 e FT-102 | Rotas públicas /auth/register e /auth/login.
- *
- * O que fazer:
- * 1. Coloque @RestController e @RequestMapping("/auth").
- * 2. FT-101: @PostMapping("/register") com @ResponseStatus(HttpStatus.CREATED), recebendo @Valid @RequestBody
- *    RegisterRequest.
- * 3. FT-102: @PostMapping("/login") recebendo @Valid @RequestBody LoginRequest.
- *
- * Dica: estas são as únicas rotas sem token, por isso não recebem Jwt.
- */
+
+import com.fintrack.auth.dto.RegisterRequest;
+import com.fintrack.user.dto.UserResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/auth")
 public class AuthController {
+
+
+    private final AuthService authService;
+
+    public AuthController(AuthService authService){
+        this.authService = authService;
+    }
+
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponse register(@Valid @RequestBody RegisterRequest request){
+        return authService.register(request);
+    }
 }
