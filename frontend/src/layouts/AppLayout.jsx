@@ -59,11 +59,9 @@ export default function AppLayout({ children, currentPath }) {
             Acesse sua conta para continuar.
           </p>
 
-          <Link to="/">
-            <Button type="submit" fullWidth>
-              Entrar na conta
-            </Button>
-          </Link>
+          <Button to="/" fullWidth>
+            Entrar na conta
+          </Button>
         </div>
       </aside>
 
